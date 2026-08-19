@@ -28,6 +28,9 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/data ./data
+COPY --from=builder /app/content ./content
+COPY --from=builder /app/locales ./locales
+COPY --from=builder /app/next.config.ts ./next.config.ts
 
 COPY scripts /app/scripts
 RUN chmod +x /app/scripts/setup.sh
